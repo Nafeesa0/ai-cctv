@@ -1,0 +1,178 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form action="/myapp/edit_staff_post/{{ id }}" method="post" enctype="multipart/form-data" name="form1" id="form1">
+{% csrf_token %}
+  <table class="table table-bordered">
+    <tr>
+      <th>Upload a photo</th>
+      <td>
+          <img src="{{ data.upload_a_photo }}" height="100" width="100" alt=""/>
+      <input type="file" name="fileField" id="fileField" class="form-control"/></td>
+    </tr>
+    <tr>
+      <th>Department Name</th>
+      <td><select name="department" class="form-control">
+        {% for i in data2 %}
+        <option value="{{ i.id }}">{{ i.department_name }}</option>
+        {% endfor %}
+    </select></td>
+    </tr>
+    <tr>
+      <th>Staff Name</th>
+      <td>
+      <input type="text" name="textfield2" value="{{ data.staff_name }}" id="textfield2" class="form-control" required/></td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td><p>
+          <label>
+            <input type="radio" name="RadioGroup1" value="MALE" {% if data.gender == "MALE" %} checked {% endif %}id="RadioGroup1_0" />
+          MALE</label>
+          <br />
+          <label>
+            <input type="radio" name="RadioGroup1" value="FEMALE" {% if data.gender == "FEMALE" %} checked {% endif %}  id="RadioGroup1_1"  />
+            FEMALE</label>
+          <br />
+          <label>
+            <input type="radio" name="RadioGroup1" value="OTHERS" {% if data.gender == "OTHERS" %} checked {% endif %} id="RadioGroup1_2" />
+            OTHERS</label>
+          <br />
+        </p>
+   </td>
+    </tr>
+{#    <tr>#}
+{#      <td>DOB</td>#}
+{#      <td><label for="textfield3"></label>#}
+{#      <input type="text" name="textfield3" value="{{ data.date_of_birth }}"  id="textfield3" /></td>#}
+{#    </tr>#}
+    <tr>
+      <th>Email</th>
+      <td>
+      <input type="text" name="textfield4" value="{{ data.email }}" id="textfield4" class="form-control" required/></td>
+    </tr>
+    <tr>
+      <th>Phone Number</th>
+      <td>
+      <input type="text" name="textfield5" value="{{ data.phone }}" id="textfield5" class="form-control" required/></td>
+    </tr>
+    <tr>
+      <th>House Number/Name</th>
+      <td><textarea name="textarea"  id="textarea"class="form-control" cols="45" rows="5" required>{{ data.houseno_name }}</textarea></td>
+    </tr>
+    <tr>
+      <td>Place</td>
+      <td>
+      <input type="text" name="textfield6" value="{{ data.place }}" id="textfield6" class="form-control" required/></td>
+    </tr>
+    <tr>
+      <th>City</th>
+      <td>
+      <input type="text" name="textfield7" value="{{ data.city }}" id="textfield7" class="form-control" required/></td>
+    </tr>
+    <tr>
+      <th>State</th>
+      <td>
+        <select name="select" id="select" class="form-control">
+        <option value="Andhra Pradesh" {% if data.state == "Andhra Pradesh" %} selected {% endif %}>Andhra Pradesh</option>
+        <option value="Arunachal Pradesh" {% if data.state == "Arunachal Pradesh" %} selected {% endif %}>Arunachal Pradesh</option>
+        <option value="Assam" {% if data.state == "Assam" %} selected {% endif %}>Assam</option>
+        <option value="Bihar" {% if data.state == "Bihar" %} selected {% endif %}>Bihar</option>
+        <option value="Chhattisgarh" {% if data.state == "Chhattisgarh" %} selected {% endif %}>Chhattisgarh</option>
+        <option value="Goa" {% if data.state == "Goa" %} selected {% endif %}>Goa</option>
+        <option value="Gujarat" {% if data.state == "Gujarat" %} selected {% endif %}>Gujarat</option>
+        <option value="Haryana" {% if data.state == "Haryana" %} selected {% endif %}>Haryana</option>
+        <option value="Himachal Pradesh" {% if data.state == "Himachal Pradesh" %} selected {% endif %}>Himachal Pradesh</option>
+        <option value="Jharkhand" {% if data.state == "Jharkhand" %} selected {% endif %}>Jharkhand</option>
+        <option value="Karnataka" {% if data.state == "Karnataka" %} selected {% endif %}>Karnataka</option>
+        <option value="Kerala" {% if data.state == "Kerala" %} selected {% endif %}>Kerala</option>
+        <option value="Madhya Pradesh" {% if data.state == "Madhya Pradesh" %} selected {% endif %}>Madhya Pradesh</option>
+        <option value="Maharashtra" {% if data.state == "Maharashtra" %} selected {% endif %}>Maharashtra</option>
+        <option value="Manipur" {% if data.state == "Manipur" %} selected {% endif %}>Manipur</option>
+        <option value="Meghalaya" {% if data.state == "Meghalaya" %} selected {% endif %}>Meghalaya</option>
+        <option value="Mizoram" {% if data.state == "Mizoram" %} selected {% endif %}>Mizoram</option>
+        <option value="Negaland" {% if data.state == "Negaland" %} selected {% endif %}>Negaland</option>
+        <option value="Odisha" {% if data.state == "Odisha" %} selected {% endif %}>Odisha</option>
+        <option value="Punjab" {% if data.state == "Punjab" %} selected {% endif %}>punjab</option>
+        <option value="Rajasthan" {% if data.state == "Rajasthan" %} selected {% endif %}>Rajasthan</option>
+        <option value="Sikkim" {% if data.state == "Sikkim" %} selected {% endif %}>Sikkim</option>
+        <option value="Tamilnadu" {% if data.state == "Tamilnadu" %} selected {% endif %}>Tamilnadu</option>
+        <option value="Telagana" {% if data.state == "Telagana" %} selected {% endif %}>Telagana</option>
+        <option value="Tripura" {% if data.state == "Tripura" %} selected {% endif %}>Tripura</option>
+        <option value="Uttarakhand" {% if data.state == "Uttarakhand" %} selected {% endif %}>Uttarakhand</option>
+        <option value="Uttar pradesh" {% if data.state == "Uttar pradesh" %} selected {% endif %}>Uttar Pradesh</option>
+        <option value="West Bengal" {% if data.state == "West Bengal" %} selected {% endif %} >West Bengal</option>
+
+              </select></td>
+    </tr>
+    <tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <th>&nbsp;</th>
+      <td><input type="submit" name="button" id="button" value="Add" class="btn btn-success"/></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}
+
+

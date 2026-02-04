@@ -1,0 +1,53 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form action="/myapp/admin_view_student_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+{#<table class="pull-left">#}
+{#  <tr>#}
+{#    <td><input type="text" name="textfield" id="textfield" class="form-control" required/></td>#}
+{#    <td><input type="submit" name="Search" id="Search" value="Search" class="btn btn-success"/></td>#}
+{#  </tr>#}
+{#</table>#}
+
+<table class="table table-bordered">
+
+{#<td>Student</td>#}
+{#<td>{{ data.name }}<br><img src="{{ data.upload_a_photo }}"height="80px"width="80px"> </td>#}
+{#<td>Gender</td>#}
+{#    <td>{{ data.gender }}</td>#}
+
+
+
+  <tr>
+    <th>Sl.no</th>
+    <th>Photo</th>
+    <th>Student Name</th>
+    <th>Gender</th>
+    <th>DOB</th>
+    <th>Address</th>
+    <th>&nbsp;</th>
+    <th>&nbsp;</th>
+  </tr>{% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td><img src="{{ i.STUDENT.upload_a_photo }}" height="100px" width="100px"></td>
+    <td>{{ i.STUDENT.student_name }}</td>
+    <td>{{ i.STUDENT.gender }}</td>
+    <td>{{ i.STUDENT.date_of_birth }}</td>
+    <td>{{ i.STUDENT.house_name }}<br>
+    {{ i.STUDENT.place }}<br>
+    {{ i.STUDENT.city }}<br>
+    {{ i.STUDENT.state }}</td>
+    <td><a href="#"class="btn btn-warning">Edit</a></td>
+    <td><a href="#"class="btn btn-danger">Delete</a></td>
+  </tr>{% endfor %}
+
+
+
+
+
+
+</table>
+</form>
+{% endblock %}
+

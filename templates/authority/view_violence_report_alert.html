@@ -1,0 +1,72 @@
+{% extends 'authority/authorityindex.html' %}
+{% block body %}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="refresh" content="5" >
+    <title>Untitled Document</title>
+</head>
+<form action="/myapp/view_voilence_alert_post/#abc" method="post">
+{% csrf_token %}
+<table class="table table-bordered">
+  <tr>
+    <td>From</td>
+    <td><input type="date" name="textfield1" class="form-control" required id="textfield" /></td>
+    <td>To</td>
+    <td><input type="date" class="form-control" name="textfield2"     required id="textfield" /></td>
+    <td>
+      <input type="submit" class="btn btn-success" name="Search" id="Search" value="Search" />
+    </td>
+  </tr>
+</table>
+<table class="table table-bordered">
+
+  <tr>
+    <td>Sl.no</td>
+    <td>photo</td>
+    <td>Date</td>
+    <td>Student Name</td>
+  </tr>{% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td><img src="{{ i.VIOLENCE.photo }}" width="200px" height="200px"> </td>
+    <td>{{ i.VIOLENCE.date }},{{ i.VIOLENCE.time }}</td>
+      <td>{{ i.STUDENT.student_name }}</td>
+
+    <td><button class="print-btn" id="bynn">Print</button></td>
+  </tr>{% endfor %}
+</table>
+</form>
+
+</html>
+
+
+<script>
+    setTimeout(function(){
+   window.location.reload();
+}, 5000);
+</script>
+
+    <script>
+  // Attach click event listeners to print buttons
+  document.querySelectorAll('.print-btn').forEach(function(button) {
+    button.addEventListener('click', function() {
+      printRow(this); // Pass the clicked button to the printRow function
+    });
+  });
+
+  // Function to print the corresponding row
+  function printRow(button) {
+    var row = button.closest('tr'); // Find the closest <tr> element
+    var printWindow = window.open('', '_blank'); // Open a new window for printing
+    printWindow.document.open();
+    // Create a new document with the HTML content of the row
+    printWindow.document.write('<html><head><title>Print</title></head><body>');
+    printWindow.document.write(row.outerHTML);
+    printWindow.document.getElementById('bynn').setAttribute('hidden', 'hidden');
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    printWindow.print(); // Print the document
+  }
+</script>
+{% endblock %}

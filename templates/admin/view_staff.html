@@ -1,0 +1,36 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form action="/myapp/admin_view_staff_post/" method="post">
+    {% csrf_token %}
+  <table class="pull-left">
+    <tr>
+      <td><input type="text" name="textfield" id="textfield" class="form-control"required/></td>
+      <td><input type="submit" name="button" id="button" value="Search" class="btn btn-success" /></td>
+    </tr>
+  </table>
+  <table class="table table-bordered">
+    <tr>
+      <th width="68">Sl.no</th>
+      <th width="14">Staff Name</th>
+      <th width="14">Address</th>
+      <th width="14">Gender</th>
+      <th width="14">DOB</th>
+      <th width="50">&nbsp;</th>
+      <th width="50">&nbsp;</th>
+    </tr>
+      {% for i in data  %}
+    <tr>
+      <td height="140">&nbsp;{{ forloop.counter }}</td>
+      <td>{{ i.staff_name }}</td>
+      <td>{{ i.houseno_name }}<br>
+      {{ i.place }}<br>
+      {{ i.city }}<br>
+      {{ i.state }}</td>
+      <td>{{ i.gender }}</td>
+      <td>{{ i.date_of_birth }}</td>
+      <td><a href="/myapp/edit_staff/{{ i.id }}" class="btn btn-success">Edit</a></td>
+      <td><a href="/myapp/delete_staff/{{ i.id }}" onclick="return confirm('Are You Sure')" class="btn btn-danger">Delete</a></td>
+    </tr>{% endfor %}
+  </table>
+</form>
+{% endblock %}

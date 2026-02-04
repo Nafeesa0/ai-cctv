@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+{% extends 'authority/authorityindex.html' %}
+{% block body %}
+<body><form action="/myapp/admin_authority_management_post/#abc" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table class="table table-bordered">
+  <tr>
+    <td>Upload Photo</td>
+    <td><img src="{{ data.upload_a_photo }}" width="50px" height="50px">
+    </td>
+  </tr>
+  <tr>
+    <td>Name</td>
+    <td>{{ data.authority_name }}</td>
+  </tr>
+  <tr>
+    <td>House Name</td>
+    <td>{{ data.house_name }}</td>
+  </tr>
+  <tr>
+    <td>Place</td>
+    <td>{{ data.place }}</td>
+  </tr>
+  <tr>
+    <td>City</td>
+    <td> {{data.city }}</td>
+  </tr>
+  <tr>
+    <td>State</td>
+      <td>{{data.state }}</td>
+</table>
+</form>
+
+
+</body>
+{% endblock %}
+</html>

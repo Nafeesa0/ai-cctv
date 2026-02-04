@@ -1,0 +1,17 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/myapp/admin_add_dept_post/">
+      <table   class="table table-bordered">
+    <tr>{% csrf_token %}
+      <td>Department Name</td>
+      <td>
+          <input type="text" name="textfield" id="textfield" class="form-control" REQUIRED/></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><input type="submit" name="button" id="button" class="btn btn-success" value="Add" /></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}
+

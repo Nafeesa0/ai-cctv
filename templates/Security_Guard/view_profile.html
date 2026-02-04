@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body><form action="/myapp/admin_staff_management_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+{% csrf_token %}
+  <table width="200" border="1">
+    <tr>
+      <td>Upload a photo</td>
+      <td><img src="{{ data.upload_a_photo }}" width="50px" height="50px"></td>
+    </tr>
+    <tr>
+      <td>Department Name</td>
+      <td>{{ data.department_name }}</td>
+    </tr>
+    <tr>
+      <td>Staff Name</td>
+      <td>{{ data.staff_name }}</td>
+    </tr>
+    <tr>
+      <td>Gender</td>
+      <td><p>
+          <label>
+            <input type="radio" name="RadioGroup1" value="MALE" id="RadioGroup1_0"{% if data.gender == 'MALE'%}checked{% endif %} />
+          MALE</label>
+          <br />
+          <label>
+            <input type="radio" name="RadioGroup1" value="FEMALE" id="RadioGroup1_1"{% if data.gender == 'FEMALE'%}checked{% endif %}  />
+            FEMALE</label>
+          <br />
+          <label>
+            <input type="radio" name="RadioGroup1" value="OTHERS" id="RadioGroup1_2"{% if data.gender == 'OTHERS'%}checked{% endif %}  />
+            OTHERS</label>
+          <br />
+        </p>
+      <label for="radio"></label></td>
+    </tr>
+    <tr>
+      <td>DOB</td>
+      <td>{{ data.dob }}</td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td>{{ data.email }}</td>
+    </tr>
+    <tr>
+      <td>Phone Number</td>
+      <td>{{ data.phone_number }}</td>
+    </tr>
+    <tr>
+      <td>House Number/Name</td>
+      <td>{{ data.house_name_or_number }}</td>
+    </tr>
+    <tr>
+      <td>Place</td>
+      <td>{{ data.place }}</td>
+    </tr>
+    <tr>
+      <td>City</td>
+      <td>{{ data.city }}</td>
+    </tr>
+    <tr>
+      <td>State</td>
+        <td>{{ data.state }}</td>
+
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><input type="submit" name="button" id="button" value="Add" /></td>
+    </tr>
+  </table>
+</form>
+
+</body>
+</html>

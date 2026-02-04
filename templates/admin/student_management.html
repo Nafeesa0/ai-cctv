@@ -1,0 +1,124 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form action="/myapp/admin_student_management_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table  class=" pull-left table table-bordered">
+  <tr>
+    <td>Upload Photo</td>
+    <td>
+      <input type="file" name="fileField" id="fileField" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Name</td>
+    <td>
+      <input type="text" name="textfield" id="textfield"  class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Gender</td>
+    <td><p style="color: black">
+      <label>
+        <input type="radio" name="RadioGroup1" value="MALE" id="RadioGroup1_0" checked/>
+        MALE</label>
+      <br />
+      <label>
+        <input type="radio" name="RadioGroup1" value="FEMALE" id="RadioGroup1_1" />
+        FEMALE</label>
+      <br />
+      <label>
+        <input type="radio" name="RadioGroup1" value="OTHER" id="RadioGroup1_2" />
+        OTHER</label>
+      <br />
+    </p></td>
+  </tr>
+  <tr>
+    <td>DOB</td>
+    <td><label for="textfield2"></label>
+      <input type="date" name="textfield2" max="{{ dt }}" id="textfield2" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Course Name</td>
+    <td><select name="textfield3" class="form-control" required>
+        {% for i in data %}
+
+        <option value="{{ i.id }}">{{ i.course_name }}</option>
+        {% endfor %}
+    </select>
+{#      <input type="text" name="" id="textfield3" /></td>#}
+  </tr>
+  <tr>
+    <td>Semester</td>
+    <td>
+      <input type="text" name="textfield4" id="textfield4" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Guardian Name</td>
+    <td>
+      <input type="text" name="textfield5" id="textfield5" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Guardian Phone Number</td>
+    <td>
+      <input type="text" name="textfield6" id="textfield6" class="form-control" required pattern="[9876][0-9]{9}"/></td>
+  </tr>
+  <tr>
+    <td>Guardian Email</td>
+    <td>
+      <input type="email" name="textfield7" id="textfield7" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>House Name</td>
+    <td><label for="textfield8"></label>
+      <input type="text" name="textfield8" id="textfield8" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>Place</td>
+    <td>
+      <input type="text" name="textfield9" id="textfield9" class="form-control" required/></td>
+  </tr>
+  <tr>
+    <td>City</td>
+    <td>
+      <input type="text" name="textfield10" id="textfield10" class="form-control" required/></td>
+  </tr>
+  <tr>
+      <td>State</td>
+      <td>
+        <select name="select" id="select" class="form-control" required>
+        <option value="Andhra Pradesh">Andhra Pradesh</option>
+        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+        <option value="Assam">Assam</option>
+        <option value="Bihar">Bihar</option>
+        <option value="Chhattisgarh">Chhattisgarh</option>
+        <option value="Goa">Goa</option>
+        <option value="Gujarat">Gujarat</option>
+        <option value="Haryana">Haryana</option>
+        <option value="Himachal Pradesh">Himachal Pradesh</option>
+        <option value="Jharkhand">Jharkhand</option>
+        <option value="Karnataka">Karnataka</option>
+        <option value="Kerala">Kerala</option>
+        <option value="Madhya Pradesh">Madhya Pradesh</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Manipur">Manipur</option>
+        <option value="Meghalaya">Meghalaya</option>
+        <option value="Mizoram">Mizoram</option>
+        <option value="Negaland">Negaland</option>
+        <option value="Odisha">Odisha</option>
+        <option value="Punjab">punjab</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="Sikkim">Sikkim</option>
+        <option value="Tamilnadu">Tamilnadu</option>
+        <option value="Telagana">Telagana</option>
+        <option value="Tripura">Tripura</option>
+        <option value="Uttarakhand">Uttarakhand</option>
+        <option value="Uttar pradesh">Uttar Pradesh</option>
+        <option value="West Bengal" >West Bengal</option>
+
+              </select></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="submit" name="button" id="button" class="btn btn-success" value="Add" /></td>
+  </tr>
+</table>
+</form>
+{% endblock %}

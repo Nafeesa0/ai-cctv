@@ -1,0 +1,30 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form action="/myapp/admin_view_late_come_report_post/" method="post">
+    {% csrf_token %}
+<table class="pull-left table table-bordered">
+  <tr>
+    <td>
+      <input type="text" name="textfield" class="form-control" id="textfield" /></td>
+      <td><input type="submit" name="search" class="btn btn-success"  id="search" value="Search" /></td>
+  </tr>
+</table>
+<table  class="pull-left table table-bordered">
+  <tr>
+    <td>Sl.no</td>
+    <td>Student Name</td>
+    <td>Date</td>
+    <td>Time</td>
+    <td>Type</td>
+  </tr>{% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.STUDENT.student_name }}</td>
+    <td>{{ i.date}}</td>
+    <td>{{ i.time }}</td>
+    <td>{{ i.type }}</td>
+  </tr>
+    {% endfor %}
+</table>
+</form>
+{% endblock %}

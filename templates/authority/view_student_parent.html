@@ -1,0 +1,36 @@
+
+
+{% extends 'authority/authorityindex.html' %}
+{% block body %}
+
+<body>
+<form>
+    <table class="table table-bordered" >
+        <tr style="background-color: black">
+            <th width="50" style="color: white">SLNO</th>
+            <th width="200" style="color: white">STUDENT</th>
+            <th width="100" style="color: white">COURSE</th>
+                        <th width="80" style="color: white">SEM</th>
+
+            <th width="200" style="color: white">ADDRESS</th>
+            <th width="100" style="color: white">CONTACT</th>
+            <th width="200" style="color: white">PARENT INFORMATION</th>
+            <td width="80"></td>
+        </tr>
+        {% for i in data %}
+            <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><img src="{{ i.upload_a_photo }}"height="60px" width="60px"><br> {{ i.student_name }}</td>
+            <td>{{ i.COURSE.course_name }}</td>
+                            <td>{{ i.semester }}</td>
+
+            <td>{{ i.gender }}<br>{{ i.date_of_birth }}<br>{{ i.guardian_name }}</td>
+            <td>{{ i.guardian_phone_number }}<br>{{ i.guardian_email }}</td>
+            <td>{{ i.house_name }}<br>{{ i.place }}<br>{{ i.city }}<br>{{ i.state }}</td>
+            <td><a href="/myapp/chat1/{{ i.LOGIN.id }}" class="btn btn-success">Chat</a> </td>
+            </tr>
+        {% endfor %}
+    </table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "admin/homeindex.html" %}
+{% block body %}
+<form action="/myapp/admin_view_course_management_post/" method="post">
+    {% csrf_token %}
+    <table class="pull-left">
+  <tr>
+    <td><input type="text" name="textfield" id="textfield" class="form-control" placeholder="Search coursename"/></td>
+
+
+    <td><input type="submit" name="button" id="button" value="Search" class="btn btn-success"/></td>
+  </tr>
+</table>
+  <table class="table table-bordered">
+    <tr>
+
+      <th width="25" height="73">Sl.no</th>
+      <th width="58">DepartmentName</th>
+      <th width="41">Course Name</th>
+      <th width="57">Total Semester</th>
+      <th width="101">&nbsp;</th>
+      <th width="109">&nbsp;</th>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td height="129">{{ forloop.counter }}</td>
+      <td>{{ i.DEPARTMENT.department_name }}</td>
+      <td>{{ i.course_name }}</td>
+      <td>{{ i.total_semester }}</td>
+      <td><a href="/myapp/edit_course/{{ i.id }}"class="btn btn-success">Edit</a></td>
+      <td><a href="/myapp/delete_course/{{ i.id }}" onclick="return confirm('Are You Sure')"class="btn btn-danger">Delete</a></td>
+    </tr>{% endfor %}
+  </table>
+</form>
+{% endblock %}
+
